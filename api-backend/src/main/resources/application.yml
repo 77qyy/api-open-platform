@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: api-backend
+  profiles:
+    active: dev
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${MYSQL_URL:jdbc:mysql://localhost:3306/api_open_platform?useUnicode=true&characterEncoding=utf-8&useSSL=false&serverTimezone=Asia/Shanghai}
+    username: ${MYSQL_USERNAME}
+    password: ${MYSQL_PASSWORD}
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD}
+    database: ${REDIS_DATABASE:1}
+
+server:
+  address: 0.0.0.0
+  port: 8101
+  servlet:
+    context-path: /api
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: false
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      logic-delete-field: isDelete
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+dubbo:
+  application:
+    name: dubbo-springboot-api-open-platform-provider
+  protocol:
+    name: dubbo
+    port: 22224
+  registry:
+    id: nacos-registry
+    address: nacos://localhost:8848
+
+# JWT 配置（secret 放 application-local.yml 或环境变量）
+jwt:
+  secret: ${JWT_SECRET}
+  expire-hours: ${JWT_EXPIRE_HOURS:72}
+
+# 开放调用：控制台在线调试转发到网关
+open:
+  gateway-host: http://127.0.0.1:8080
+
+# Knife4j 接口文档
+knife4j:
+  enable: true
+  openapi:
+    title: API 开放平台
+    version: 1.0
+    group:
+      default:
+        api-rule: package
+        api-rule-resources:
+          - com.openplatform.controller

@@ -1,0 +1,12 @@
+# 复制本文件为 application-local.yml，再填入真实值
+# cp application-local.yml.example application-local.yml
+
+spring:
+  datasource:
+    username: root
+    password: your-mysql-password
+  redis:
+    password: your-redis-password
+
+jwt:
+  secret: please-change-to-a-long-random-string

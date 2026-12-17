@@ -1,0 +1,70 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  profiles:
+    active: dev
+  redis:
+    host: ${REDIS_HOST:localhost}
+    port: ${REDIS_PORT:6379}
+    password: ${REDIS_PASSWORD}
+    database: ${REDIS_DATABASE:1}
+  cloud:
+    gateway:
+      routes:
+        # 控制台接口：用户 / 应用，转发到后端，JWT 仍由后端校验
+        - id: console-api
+          uri: http://127.0.0.1:8101
+          predicates:
+            - Path=/api/user/**,/api/app/**,/api/interface/**
+
+        # 接口文档
+        - id: doc-api
+          uri: http://127.0.0.1:8101
+          predicates:
+            - Path=/api/doc.html,/api/webjars/**,/api/swagger-resources/**,/api/v2/api-docs/**
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+
+# 动态路由：Nacos 配置中心（dataId 内容为 RouteDefinition 数组 JSON，示例见 classpath:nacos/gateway-routes.example.json）
+gateway:
+  nacos:
+    server-addr: localhost:8848
+    # 默认 public 命名空间请留空，勿填 public
+    namespace:
+    data-id: gateway-routes.json
+    group: DEFAULT_GROUP
+    timeout: 5000
+  rate-limit:
+    enabled: true
+    replenish-rate: 3
+    burst-capacity: 5
+    requested-tokens: 1
+    local-fallback-enabled: true
+
+# 以下配置指定了应用的名称、使用的协议（Dubbo）、注册中心的类型（Nacos）和地址
+dubbo:
+  application:
+    # 设置应用的名称
+    name: dubbo-springboot-api-gateway-consumer
+  # 指定使用 Dubbo 协议，且端口设置为 -1，表示随机分配可用端口
+  protocol:
+    name: dubbo
+    port: 22223
+  registry:
+    # 配置注册中心为 Nacos，使用的地址是 nacos://localhost:8848
+    id: nacos-registry
+    address: nacos://localhost:8848
+
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

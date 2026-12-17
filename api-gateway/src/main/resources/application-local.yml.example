@@ -1,0 +1,6 @@
+# 复制本文件为 application-local.yml，再填入真实值
+# cp application-local.yml.example application-local.yml
+
+spring:
+  redis:
+    password: your-redis-password

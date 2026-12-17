@@ -1,0 +1,34 @@
+HELP.md
+target/
+!.mvn/wrapper/maven-wrapper.jar
+!**/src/main/**/target/
+!**/src/test/**/target/
+
+### IDE ###
+.idea/
+*.iws
+*.iml
+*.ipr
+.vscode/
+.classpath
+.project
+.settings/
+
+### OS ###
+.DS_Store
+Thumbs.db
+
+### Logs ###
+*.log
+
+### Local config / secrets ###
+**/application-local.yml
+.env
+**/.env
+!.env.example
+
+### Maven wrapper noise in modules ###
+**/mvnw
+**/mvnw.cmd
+**/.mvn/
+**/.gitattributes

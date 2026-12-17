@@ -1,0 +1,25 @@
+[
+  {
+    "id": "open-name",
+    "uri": "http://127.0.0.1:8201",
+    "order": 0,
+    "predicates": [
+      {
+        "name": "Path",
+        "args": {
+          "_genkey_0": "/api/open/name",
+          "_genkey_1": "/api/open/name/**"
+        }
+      }
+    ],
+    "filters": [
+      {
+        "name": "RewritePath",
+        "args": {
+          "_genkey_0": "/api/open/(?<segment>.*)",
+          "_genkey_1": "/api/${segment}"
+        }
+      }
+    ]
+  }
+]
